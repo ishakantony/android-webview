@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MfeWebView" parent="Theme.AppCompat.DayNight.NoActionBar" />
+
+    <!-- Used by the immersive WebView screen. -->
+    <style name="Theme.MfeWebView.Fullscreen" parent="Theme.MfeWebView">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+</resources>

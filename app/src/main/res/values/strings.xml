@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MFE WebView Tester</string>
+    <string name="label_environment">Environment</string>
+    <string name="label_base_url">Base URL</string>
+    <string name="label_path_query">Path + query params</string>
+    <string name="label_final_url">Final URL</string>
+    <string name="hint_base_url">http://10.0.2.2:5173</string>
+    <string name="hint_path_query">/checkout?env=qa&amp;flag=on</string>
+    <string name="action_load">Load →</string>
+</resources>
