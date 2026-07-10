@@ -27,6 +27,7 @@ import com.example.mfewebview.databinding.ActivityWebviewBinding
 class WebViewActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityWebviewBinding
+    private lateinit var ttsBridge: TtsBridge
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,6 +73,11 @@ class WebViewActivity : AppCompatActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
             setSupportMultipleWindows(true)
         }
+        // Expose native TextToSpeech as window.BankTTS before loadUrl runs, so the
+        // web app's speech provider detects it at page load. Android WebView lacks
+        // the Web Speech synthesis API, so this is what makes read-aloud work here.
+        ttsBridge = TtsBridge(this, binding.webView).also { it.init() }
+        binding.webView.addJavascriptInterface(ttsBridge, "BankTTS")
         binding.webView.webViewClient = AppWebViewClient()
         binding.webView.webChromeClient = AppWebChromeClient()
     }
@@ -139,7 +145,15 @@ class WebViewActivity : AppCompatActivity() {
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
     }
 
+    override fun onPause() {
+        // Stop any read-aloud when the app is backgrounded.
+        ttsBridge.stop()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        // Release the TTS engine before tearing down the WebView it posts into.
+        ttsBridge.shutdown()
         // Detach + destroy the WebView to avoid leaks.
         (binding.webView.parent as? ViewGroup)?.removeView(binding.webView)
         binding.webView.destroy()
